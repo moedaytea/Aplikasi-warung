@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WaruAda - Sistem Manajemen Warung Modern 2026
 
-## Getting Started
+WaruAda adalah aplikasi manajemen Point of Sales (POS) dan Inventori yang dirancang khusus untuk pemilik warung kecil hingga menengah. Dengan desain "Indigo Premium Modern", aplikasi ini menawarkan pengalaman pengguna yang sangat halus, responsif, dan fungsional.
 
-First, run the development server:
+## ✨ Fitur Utama
 
+- **Dashboard Real-time**: Visualisasi ringkasan bisnis harian dengan grafik performa.
+- **Manajemen Inventori & Barcode**:
+  - Scanning barcode menggunakan kamera browser.
+  - Tracking stok otomatis dengan peringatan stok rendah.
+  - Manajemen SKU dan Kategori barang.
+- **Sistem Transaksi**: Pencatatan Pemasukan dan Pengeluaran yang cepat dan mudah.
+- **Laporan Analitik**:
+  - Laporan keuangan Harian dan Bulanan.
+  - Visualisasi grafik interaktif (Income vs Expense).
+  - Peringkat barang terlaris.
+  - **Ekspor PDF**: Unduh laporan keuangan dalam format PDF profesional.
+- **Keamanan**:
+  - Autentikasi User (Login/Register) dengan JWT.
+  - Password hashing menggunakan bcrypt.
+  - Proteksi Middleware pada route sensitif.
+- **Mode Premium**: UI eksklusif dengan efek glassmorphism dan animasi halus.
+
+## 🚀 Teknologi yang Digunakan
+
+- **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
+- **Bahasa**: [TypeScript](https://www.typescriptlang.org/)
+- **Database**: MySQL (MariaDB via XAMPP)
+- **Styling**: Vanilla CSS + Tailwind CSS utilities
+- **Grafik**: [Recharts](https://recharts.org/)
+- **Scanner Barcode**: [html5-qrcode](https://github.com/mebjas/html5-qrcode)
+- **Dokumen PDF**: [jsPDF](https://github.com/parallax/jsPDF) + [jsPDF-AutoTable](https://github.com/simonbengtsson/jspdf-autotable)
+- **Icons**: [Lucide React](https://lucide.dev/)
+
+## 🛠️ Instalasi & Persiapan
+
+### 1. Prasyarat
+- Node.js versi terbaru.
+- XAMPP (untuk database MySQL).
+
+### 2. Setup Database
+1. Buka XAMPP Control Panel dan jalankan **Apache** & **MySQL**.
+2. Buat database baru bernama `warung_db` di phpMyAdmin.
+3. Jalankan perintah berikut untuk menginisialisasi skema database:
+   ```bash
+   node run-schema.js
+   ```
+
+### 3. Instalasi Aplikasi
+1. Clone repository atau download source code.
+2. Install dependensi:
+   ```bash
+   npm install
+   ```
+
+### 4. Menjalankan Aplikasi
+Jalankan server pengembangan:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Buka [http://localhost:3000](http://localhost:3000) di browser Anda.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5. Data Simulasi (Seed)
+Untuk mengisi aplikasi dengan data contoh (termasuk barcode simulasi), buka URL berikut setelah server berjalan:
+`POST http://localhost:3000/api/seed` (atau klik tombol Simulasi jika tersedia di UI).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📄 Struktur Folder
+- `/src/app`: Route aplikasi (Next.js App Router).
+- `/src/components`: Komponen UI reusable (Card, Sidebar, dsb).
+- `/src/lib`: Konfigurasi database, autentikasi, dan helper utility.
+- `/database`: Script SQL dan script inisialisasi skema.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+Dikembangkan dengan ❤️ oleh Tim Antigravity.
